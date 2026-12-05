@@ -8,6 +8,7 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versio
 - Tab position: on top, in a left sidebar or in a right sidebar (Settings → Layout), with an adjustable sidebar width.
 - Grid view: every terminal visible side by side, arranged automatically or with a maximum number of columns; toggle with `Ctrl+Shift+G` or the toolbar button.
 - The shell picker menu shows each profile's icon and which one is the default.
+- 14 new built-in themes: Houston, Tokyo Night, Catppuccin Mocha and Latte, Gruvbox Dark and Light, Rosé Pine and Rosé Pine Dawn, GitHub Dark and Light, Kanagawa, Everforest Dark, Night Owl and Poimandres.
 
 ### Changed
 - Appearance: a single theme picker (grouped into dark and light); removed the mode option (follow Windows / always dark / always light). The choice made in the previous version is kept.

@@ -8,6 +8,16 @@ const THEME_CREDITS: [theme: string, author: string][] = [
   ["One Half", "Son A. Pham"],
   ["Solarized", "Ethan Schoonover"],
   ["Nord", "Arctic Ice Studio"],
+  ["Houston", "Astro"],
+  ["Tokyo Night", "enkia"],
+  ["Catppuccin", "Catppuccin"],
+  ["Gruvbox", "Pavel Pertsev"],
+  ["Rosé Pine", "Rosé Pine"],
+  ["GitHub", "GitHub (Primer)"],
+  ["Kanagawa", "rebelot"],
+  ["Everforest", "sainnhe"],
+  ["Night Owl", "Sarah Drasner"],
+  ["Poimandres", "drcmda"],
 ];
 
 export function AboutSection() {

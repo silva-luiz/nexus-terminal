@@ -109,7 +109,7 @@ Theme in use (`settings.theme`):
 - If the selected theme no longer exists (e.g. a deleted imported theme), the app uses Nexus Dark.
 - Compatibility: up to v1.0 the file stored `{ "mode": "system" | "dark" | "light", "dark": "...", "light": "..." }`. Without `selected`, the app uses the light theme when `mode` is `"light"` and the dark one otherwise; choosing a theme replaces the old fields.
 
-Built-in themes: Nexus Dark, Nexus Light, Dracula, One Half Dark, One Half Light, Solarized Dark, Solarized Light and Nord (third-party palettes under the MIT license, credited in `THIRD_PARTY_NOTICES.md`).
+Built-in themes: Nexus Dark, Nexus Light, Dracula, One Half Dark, One Half Light, Solarized Dark, Solarized Light, Nord, Houston, Tokyo Night, Catppuccin Mocha, Catppuccin Latte, Gruvbox Dark, Gruvbox Light, Rosé Pine, Rosé Pine Dawn, GitHub Dark, GitHub Light, Kanagawa, Everforest Dark, Night Owl and Poimandres (third-party palettes under the MIT license, credited in `THIRD_PARTY_NOTICES.md`).
 
 Import ("Import theme…" in Appearance):
 - A `.json` file in the format above, **or** a Windows Terminal color scheme (`name`, `background`, `foreground`, `black`...`brightWhite`, `purple`/`brightPurple`, `cursorColor`, `selectionBackground`), **or** a whole Windows Terminal `settings.json` (imports every item in `schemes`).

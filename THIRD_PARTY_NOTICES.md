@@ -8,6 +8,16 @@ Nexus Terminal includes color palettes based on the projects below, all under th
 | One Half Dark / One Half Light | https://github.com/sonph/onehalf | Son A. Pham |
 | Solarized Dark / Solarized Light | https://ethanschoonover.com/solarized | Ethan Schoonover |
 | Nord | https://www.nordtheme.com | Arctic Ice Studio / Sven Greb |
+| Houston | https://github.com/withastro/houston-vscode | The Astro Technology Company |
+| Tokyo Night | https://github.com/enkia/tokyo-night-vscode-theme | enkia |
+| Catppuccin Mocha / Catppuccin Latte | https://catppuccin.com | Catppuccin |
+| Gruvbox Dark / Gruvbox Light | https://github.com/morhetz/gruvbox | Pavel Pertsev |
+| Rosé Pine / Rosé Pine Dawn | https://rosepinetheme.com | Rosé Pine |
+| GitHub Dark / GitHub Light | https://github.com/primer/github-vscode-theme | GitHub |
+| Kanagawa | https://github.com/rebelot/kanagawa.nvim | Tommaso Laurenzi (rebelot) |
+| Everforest Dark | https://github.com/sainnhe/everforest | sainnhe |
+| Night Owl | https://github.com/sdras/night-owl-vscode-theme | Sarah Drasner |
+| Poimandres | https://github.com/drcmda/poimandres-theme | Paul Henschel (drcmda) |
 
 MIT license text:
 
