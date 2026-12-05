@@ -4,6 +4,8 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versio
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-05
+
 ### Added
 - Tab position: on top, in a left sidebar or in a right sidebar (Settings → Layout), with an adjustable sidebar width.
 - Grid view: every terminal visible side by side, arranged automatically or with a maximum number of columns; toggle with `Ctrl+Shift+G` or the toolbar button.
