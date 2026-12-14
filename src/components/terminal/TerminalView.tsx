@@ -22,6 +22,7 @@ import {
   registerTerminal,
   unregisterTerminal,
 } from "../../lib/terminals";
+import { programHandlesRightClick } from "../../lib/terminalInput";
 import { shortcutLabel } from "../../keybindings/bindings";
 import { isAppShortcut } from "../../keybindings/useGlobalShortcuts";
 import { useSessions, type TerminalTab } from "../../stores/sessions";
@@ -263,7 +264,7 @@ export function TerminalView({ tab, focused, visible, cell }: Props) {
   const onContextMenu = (event: React.MouseEvent) => {
     event.preventDefault();
     const term = termRef.current;
-    if (!term) return;
+    if (!term || programHandlesRightClick(term, event)) return;
     if (getTerminalBehavior().rightClickPaste) {
       // Estilo Windows Terminal: copia se houver seleção, senão cola.
       if (term.hasSelection()) copySelection(term);

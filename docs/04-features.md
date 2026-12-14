@@ -46,7 +46,7 @@ Priority: **P0** = MVP (v1.0), **P1** = soon after (v1.x), **P2** = future. ✅ 
 
 | ID | Feature | Status | Acceptance criteria |
 |---|---|---|---|
-| U-01 | Copy/paste | ✅ | `Ctrl+Shift+C` / `Ctrl+Shift+V`; `Ctrl+C` copies when there is a selection, otherwise sends an interrupt (configurable); right-click copies/pastes (configurable) |
+| U-01 | Copy/paste | ✅ | `Ctrl+Shift+C` / `Ctrl+Shift+V`; `Ctrl+C` copies when there is a selection, otherwise sends an interrupt (configurable); right-click copies/pastes (configurable); programs that capture the mouse get the right-click instead, unless `Shift` is held |
 | U-02 | Search in the terminal | ✅ | `Ctrl+Shift+F` opens a search bar with match case, whole word and regex, plus a result counter |
 | U-03 | Clickable links | ✅ | URLs become links; `Ctrl+click` opens them in the browser; a plain click on a hyperlink emitted by a program (OSC 8) shows the address and asks first |
 | U-04 | Zoom | ✅ | `Ctrl+=`, `Ctrl+-`, `Ctrl+0`, `Ctrl+mouse wheel` (session only, not saved) |
