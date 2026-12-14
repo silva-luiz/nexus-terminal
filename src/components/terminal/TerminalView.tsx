@@ -46,6 +46,25 @@ const percent = (n: number) => `${n * 100}%`;
 
 const RESIZE_DEBOUNCE_MS = 50;
 
+/**
+ * Abre um hyperlink OSC 8, cujo texto visível pode esconder o endereço: pede confirmação
+ * mostrando a URL, exceto com Ctrl. O padrão do xterm usa window.open, que não abre o
+ * navegador no WebView.
+ */
+async function openHyperlink(term: Terminal, event: MouseEvent, uri: string): Promise<void> {
+  if (!event.ctrlKey) {
+    const ok = await useUi.getState().askConfirm({
+      title: i18n.t("link.title"),
+      message: uri,
+      confirmLabel: i18n.t("link.confirm"),
+      cancelLabel: i18n.t("link.cancel"),
+    });
+    term.focus();
+    if (!ok) return;
+  }
+  await openUrl(uri);
+}
+
 export function TerminalView({ tab, focused, visible, cell }: Props) {
   const { t } = useTranslation();
   const containerRef = useRef<HTMLDivElement>(null);
@@ -64,6 +83,11 @@ export function TerminalView({ tab, focused, visible, cell }: Props) {
     const term = new Terminal({
       ...getTerminalVisualOptions(),
       allowProposedApi: true,
+      linkHandler: {
+        activate: (event, uri) => {
+          openHyperlink(term, event, uri).catch((e: unknown) => console.error("openUrl:", e));
+        },
+      },
     });
     const fit = new FitAddon();
     const search = new SearchAddon();

@@ -244,6 +244,11 @@
     "position": "{{index}} de {{count}}",
     "invalid": "Expresión no válida"
   },
+  "link": {
+    "title": "¿Abrir el enlace en el navegador?",
+    "confirm": "Abrir",
+    "cancel": "Cancelar"
+  },
   "paste": {
     "title": "¿Pegar varias líneas?",
     "message_one": "El texto tiene {{count}} línea y puede ejecutar comandos al pegarse:\n\n{{preview}}",

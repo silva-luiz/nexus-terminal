@@ -244,6 +244,11 @@
     "position": "{{index}} de {{count}}",
     "invalid": "Expressão inválida"
   },
+  "link": {
+    "title": "Abrir link no navegador?",
+    "confirm": "Abrir",
+    "cancel": "Cancelar"
+  },
   "paste": {
     "title": "Colar várias linhas?",
     "message_one": "O texto tem {{count}} linha e pode executar comandos ao ser colado:\n\n{{preview}}",

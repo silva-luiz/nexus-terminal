@@ -203,7 +203,7 @@ nexus-terminal/
 - **Tauri 2 capabilities:** only the commands and plugin permissions in use are allowed (`capabilities/default.json`).
 - `pty_spawn` receives a `profileId`, **not** an arbitrary executable path. The executable comes from the saved profile.
 - Theme ids become file names, so the backend only accepts `a-z`, `0-9` and `-` (no path traversal); imported files are limited to 1 MB.
-- Clickable links in the terminal open through `tauri-plugin-opener` and require `Ctrl+click`.
+- Clickable links in the terminal open through `tauri-plugin-opener` and require `Ctrl+click`; hyperlinks emitted by programs (OSC 8) also open on a plain click, after a confirmation showing the address.
 - Pasting multi-line text asks for confirmation (configurable), to avoid running pasted commands by accident.
 - `settings.json` and themes are written atomically (write to `.tmp`, then rename).
 - To do: a strict CSP in `tauri.conf.json` (currently `null`, the template default).

@@ -4,6 +4,9 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versio
 
 ## [Unreleased]
 
+### Fixed
+- Hyperlinks emitted by programs (OSC 8) asked for confirmation but never opened the browser. `Ctrl+click` now opens them directly.
+
 ## [1.1.0] - 2026-12-05
 
 ### Added

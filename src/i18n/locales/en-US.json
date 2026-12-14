@@ -244,6 +244,11 @@
     "position": "{{index}} of {{count}}",
     "invalid": "Invalid expression"
   },
+  "link": {
+    "title": "Open link in the browser?",
+    "confirm": "Open",
+    "cancel": "Cancel"
+  },
   "paste": {
     "title": "Paste multiple lines?",
     "message_one": "The text has {{count}} line and may run commands when pasted:\n\n{{preview}}",
