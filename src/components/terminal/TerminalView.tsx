@@ -22,7 +22,11 @@ import {
   registerTerminal,
   unregisterTerminal,
 } from "../../lib/terminals";
-import { programHandlesRightClick } from "../../lib/terminalInput";
+import {
+  isShiftEnter,
+  programHandlesRightClick,
+  shiftEnterSequence,
+} from "../../lib/terminalInput";
 import { shortcutLabel } from "../../keybindings/bindings";
 import { isAppShortcut } from "../../keybindings/useGlobalShortcuts";
 import { useSessions, type TerminalTab } from "../../stores/sessions";
@@ -141,7 +145,14 @@ export function TerminalView({ tab, focused, visible, cell }: Props) {
         copySelection(term);
         return false;
       }
-      return !isAppShortcut(event);
+      if (isAppShortcut(event)) return false;
+      if (event.type === "keydown" && isShiftEnter(event)) {
+        // Sem preventDefault, o keypress seguinte ainda enviaria um Enter comum.
+        event.preventDefault();
+        term.input(exited ? "\r" : shiftEnterSequence(term));
+        return false;
+      }
+      return true;
     });
 
     // Ctrl+V nativo também passa pela confirmação de texto com várias linhas.

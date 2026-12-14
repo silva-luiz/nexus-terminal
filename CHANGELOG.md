@@ -4,6 +4,9 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versio
 
 ## [Unreleased]
 
+### Added
+- `Shift+Enter` inserts a new line instead of submitting, in PowerShell and in programs such as Claude Code.
+
 ### Fixed
 - Hyperlinks emitted by programs (OSC 8) asked for confirmation but never opened the browser. `Ctrl+click` now opens them directly.
 - Right-click pasted twice in programs that handle the mouse themselves, such as Claude Code. Use `Shift+right-click` to force the app's own copy/paste.

@@ -56,6 +56,7 @@ Priority: **P0** = MVP (v1.0), **P1** = soon after (v1.x), **P2** = future. ✅ 
 | U-08 | Multi-line paste | ✅ | Asks for confirmation before pasting text with line breaks (configurable) |
 | U-09 | Drag a file into the terminal | P1 | Drops the quoted path at the prompt |
 | U-10 | Notification when a long command ends | P2 | Windows notification when a background tab rings the bell (BEL) |
+| U-11 | New line without submitting | ✅ | `Shift+Enter` inserts a new line instead of submitting, in PowerShell and in programs such as Claude Code |
 
 ## 4.5 Settings
 
