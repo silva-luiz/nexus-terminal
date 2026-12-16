@@ -176,7 +176,7 @@ nexus-terminal/
 │  │  ├─ cli.rs                   # -d / --directory parsing
 │  │  ├─ commands/  app, pty, settings, shells, themes
 │  │  ├─ pty/       manager, decoder
-│  │  ├─ shells/    detect, profile, expand, processes
+│  │  ├─ shells/    detect_windows / detect_unix, profile, expand, processes (Windows)
 │  │  ├─ config/    settings, state, themes, paths
 │  │  └─ error.rs
 │  ├─ capabilities/default.json   # Tauri 2 permissions
@@ -196,6 +196,8 @@ nexus-terminal/
 | Settings | `%APPDATA%\NexusTerminal\settings.json` |
 | User themes | `%APPDATA%\NexusTerminal\themes\*.json` |
 | Logs | `%LOCALAPPDATA%\NexusTerminal\logs\nexus-terminal.log` |
+
+On Linux the same files live in `~/.config/NexusTerminal/` (settings and themes) and `~/.local/state/NexusTerminal/logs/`, following `$XDG_CONFIG_HOME` and `$XDG_STATE_HOME`.
 | Window size/position | Managed by `tauri-plugin-window-state` (app data folder) |
 
 ## 3.12 Security

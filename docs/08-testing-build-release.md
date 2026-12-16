@@ -57,6 +57,12 @@ Relevant `tauri.conf.json` → `bundle` settings:
 
 ARM64: `rustup target add aarch64-pc-windows-msvc` and `pnpm tauri build --target aarch64-pc-windows-msvc`.
 
+**Linux:** `pnpm build` on Linux uses `src-tauri/tauri.linux.conf.json` (merged over `tauri.conf.json`) and produces `deb/`, `rpm/` and `appimage/` in `src-tauri/target/release/bundle/`. System libraries needed (Debian/Ubuntu):
+
+```bash
+sudo apt-get install -y libwebkit2gtk-4.1-dev build-essential libxdo-dev libssl-dev libayatana-appindicator3-dev librsvg2-dev
+```
+
 ## 8.3 Code signing
 
 > **Status:** installers are **not** signed yet, so Windows SmartScreen warns on first install ("Windows protected your PC").
@@ -77,7 +83,7 @@ Configure it in `bundle.windows` (`certificateThumbprint` + `timestampUrl`, or `
 
 ## 8.5 CI/CD (GitHub Actions)
 
-**`ci.yml`** (every push to `main` and every PR, `windows-latest`):
+**`ci.yml`** (every push to `main` and every PR, on `windows-latest` and `ubuntu-latest`; Ubuntu installs the WebKitGTK libraries first):
 1. Checkout, Node + pnpm, Rust (`dtolnay/rust-toolchain@stable`), cache (`Swatinem/rust-cache`).
 2. `pnpm install --frozen-lockfile`
 3. `pnpm typecheck`, Prettier check, `cargo fmt --check`
@@ -86,7 +92,7 @@ Configure it in `bundle.windows` (`certificateThumbprint` + `timestampUrl`, or `
 6. `pnpm tauri build --debug --no-bundle` (makes sure it compiles)
 
 **`release.yml`** (when a `v*` tag is pushed):
-1. Same setup, for x64 and ARM64.
+1. Same setup, for Windows x64 and ARM64 and Linux x64 (`ubuntu-22.04`, for an older glibc).
 2. `pnpm test`.
 3. `tauri-apps/tauri-action` with `releaseDraft: true`: builds and attaches the installers to a **draft** release.
 4. Review the draft manually and publish it.

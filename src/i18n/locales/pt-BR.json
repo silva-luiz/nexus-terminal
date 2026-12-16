@@ -121,7 +121,7 @@
       "deleteThemeMessage": "O tema \"{{name}}\" será excluído.",
       "terminal": "Terminal",
       "font": "Fonte",
-      "fontHint": "Nome de uma fonte monoespaçada instalada. Se não existir, o app usa Cascadia Mono ou Consolas.",
+      "fontHint": "Nome de uma fonte monoespaçada instalada. Se não existir, o app usa Cascadia Mono, Consolas ou DejaVu Sans Mono.",
       "fontSize": "Tamanho",
       "lineHeight": "Altura da linha",
       "cursor": "Cursor",

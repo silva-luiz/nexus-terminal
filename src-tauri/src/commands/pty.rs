@@ -79,8 +79,5 @@ pub async fn pty_has_running_process(
     state: State<'_, PtyManager>,
     session_id: String,
 ) -> Result<bool, AppError> {
-    Ok(match state.process_id(&session_id)? {
-        Some(pid) => shells::has_running_process(pid),
-        None => false,
-    })
+    state.has_running_process(&session_id)
 }

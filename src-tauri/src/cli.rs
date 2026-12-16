@@ -34,6 +34,7 @@ mod tests {
             .collect()
     }
 
+    #[cfg(windows)]
     #[test]
     fn le_pasta_absoluta_e_relativa() {
         assert_eq!(
@@ -57,5 +58,18 @@ mod tests {
         assert_eq!(parse_start_dir(&args(&["--outra-coisa"]), r"C:\x"), None);
         // O executável (args[0]) nunca é lido como opção.
         assert_eq!(parse_start_dir(&["-d".into()], r"C:\x"), None);
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn le_pasta_absoluta_e_relativa_unix() {
+        assert_eq!(
+            parse_start_dir(&args(&["-d", "/srv"]), "/x"),
+            Some("/srv".into())
+        );
+        assert_eq!(
+            parse_start_dir(&args(&["--directory", "api"]), "/code"),
+            Some("/code/api".into())
+        );
     }
 }

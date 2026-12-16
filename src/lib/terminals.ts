@@ -36,12 +36,15 @@ interface Entry {
 export const ZOOM = { min: -6, max: 20 } as const;
 const MIN_FONT_SIZE = 6;
 
+/** Fontes usadas quando a escolhida não está instalada: Windows primeiro, depois Linux. */
+const FALLBACK_FONTS = '"Cascadia Mono", Consolas, "DejaVu Sans Mono", "Noto Sans Mono", monospace';
+
 /** Instâncias do xterm por aba, para copiar, colar, focar, buscar e trocar o tema. */
 const terminals = new Map<string, Entry>();
 
 let visualOptions: TerminalVisualOptions = {
   theme: {},
-  fontFamily: '"Cascadia Code", "Cascadia Mono", Consolas, monospace',
+  fontFamily: `"Cascadia Code", ${FALLBACK_FONTS}`,
   fontSize: 14,
   lineHeight: 1.2,
   cursorStyle: "bar",
@@ -111,12 +114,12 @@ export function changeZoom(delta: number | "reset"): void {
   applyToAll();
 }
 
-/** `Fira Code` → `"Fira Code", "Cascadia Mono", Consolas, monospace` */
+/** `Fira Code` → `"Fira Code", "Cascadia Mono", Consolas, …, monospace` */
 export function buildFontStack(fontFamily: string): string {
   const trimmed = fontFamily.trim();
   if (trimmed.includes(",")) return trimmed;
   const quoted = trimmed.startsWith('"') ? trimmed : `"${trimmed}"`;
-  return `${quoted}, "Cascadia Mono", Consolas, monospace`;
+  return `${quoted}, ${FALLBACK_FONTS}`;
 }
 
 function activeEntry(): Entry | undefined {

@@ -135,7 +135,8 @@ impl SettingsStore {
         Self { dir: dir.into() }
     }
 
-    /// `%APPDATA%\NexusTerminal` (docs/03-architecture.md §3.11).
+    /// `%APPDATA%\NexusTerminal` no Windows, `~/.config/NexusTerminal` no Linux
+    /// (docs/03-architecture.md §3.11).
     pub fn default_dir() -> PathBuf {
         super::paths::config_dir()
     }

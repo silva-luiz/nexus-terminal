@@ -6,7 +6,7 @@ People who work with several terminals at once (dev server, build, git, database
 
 ## 1.2 Solution
 
-A Windows desktop app that:
+A desktop app for Windows and Linux that:
 
 1. Opens **many terminals in a single window**, organized as tabs, in a sidebar, or all side by side in a grid (split panes are on the roadmap).
 2. Lets you **rename each terminal** (e.g. `API - npm run dev`, `Git`, `Prod logs`) so it is easy to identify.
@@ -22,7 +22,7 @@ Inspiration: Warp Terminal (modern look, productivity focus) and Windows Termina
 
 ## 1.3 Target audience
 
-- Windows developers who use several shells at the same time.
+- Windows and Linux developers who use several shells at the same time.
 - Git Bash users who want a better interface than the default MinTTY window.
 - People who organize their work by "context" (one terminal per service/project).
 
@@ -38,7 +38,7 @@ Inspiration: Warp Terminal (modern look, productivity focus) and Windows Termina
 
 ## 1.5 Out of scope (at least for v1)
 
-- macOS/Linux builds (the architecture allows it, but the focus is Windows).
+- macOS builds (the architecture allows it, but the focus is Windows and Linux).
 - Built-in AI, user accounts, cloud sync and collaboration (Warp features that require a backend).
 - Warp-style "blocks" input editor: requires shell integration and is on the roadmap (see [Roadmap, Phase 6](07-roadmap.md)).
 - A built-in SSH client (users can run `ssh` inside any shell).

@@ -41,7 +41,7 @@
       "icons/icon.ico"
     ],
     "publisher": "Nexus Terminal",
-    "shortDescription": "Gerenciador de terminais para Windows",
+    "shortDescription": "Gerenciador de terminais para Windows e Linux",
     "longDescription": "Vários terminais (PowerShell, CMD, Git Bash, WSL) em abas, com nomes, temas, idiomas e atalhos configuráveis.",
     "category": "DeveloperTool",
     "windows": {
