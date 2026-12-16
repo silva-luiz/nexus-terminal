@@ -16,7 +16,9 @@ describe("isMultiline", () => {
 
 describe("buildFontStack", () => {
   it("acrescenta fontes reserva", () => {
-    expect(buildFontStack("Fira Code")).toBe('"Fira Code", "Cascadia Mono", Consolas, monospace');
+    expect(buildFontStack("Fira Code")).toBe(
+      '"Fira Code", "Cascadia Mono", Consolas, "DejaVu Sans Mono", "Noto Sans Mono", monospace',
+    );
     expect(buildFontStack("A, B")).toBe("A, B");
   });
 });

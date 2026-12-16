@@ -121,7 +121,7 @@
       "deleteThemeMessage": "The theme \"{{name}}\" will be deleted.",
       "terminal": "Terminal",
       "font": "Font",
-      "fontHint": "Name of an installed monospace font. If it is missing, the app uses Cascadia Mono or Consolas.",
+      "fontHint": "Name of an installed monospace font. If it is missing, the app uses Cascadia Mono, Consolas or DejaVu Sans Mono.",
       "fontSize": "Size",
       "lineHeight": "Line height",
       "cursor": "Cursor",

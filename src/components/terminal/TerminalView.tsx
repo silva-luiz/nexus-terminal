@@ -147,10 +147,13 @@ export function TerminalView({ tab, focused, visible, cell }: Props) {
       }
       if (isAppShortcut(event)) return false;
       if (event.type === "keydown" && isShiftEnter(event)) {
-        // Sem preventDefault, o keypress seguinte ainda enviaria um Enter comum.
-        event.preventDefault();
-        term.input(exited ? "\r" : shiftEnterSequence(term));
-        return false;
+        const sequence = exited ? "\r" : shiftEnterSequence(term);
+        if (sequence !== null) {
+          // Sem preventDefault, o keypress seguinte ainda enviaria um Enter comum.
+          event.preventDefault();
+          term.input(sequence);
+          return false;
+        }
       }
       return true;
     });

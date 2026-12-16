@@ -16,6 +16,7 @@ const FONT_SUGGESTIONS = [
   "JetBrains Mono",
   "Fira Code",
   "Source Code Pro",
+  "DejaVu Sans Mono",
   "Courier New",
 ];
 const FONT_SIZES = Array.from(

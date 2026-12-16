@@ -121,7 +121,7 @@
       "deleteThemeMessage": "Se eliminará el tema \"{{name}}\".",
       "terminal": "Terminal",
       "font": "Fuente",
-      "fontHint": "Nombre de una fuente monoespaciada instalada. Si no existe, se usa Cascadia Mono o Consolas.",
+      "fontHint": "Nombre de una fuente monoespaciada instalada. Si no existe, se usa Cascadia Mono, Consolas o DejaVu Sans Mono.",
       "fontSize": "Tamaño",
       "lineHeight": "Altura de línea",
       "cursor": "Cursor",

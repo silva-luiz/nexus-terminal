@@ -31,13 +31,18 @@ describe("isShiftEnter", () => {
 
 describe("shiftEnterSequence", () => {
   it("envia ESC CR a programas com bracketed paste (Claude Code)", async () => {
-    expect(shiftEnterSequence(await termWith("\x1b[?2004h"))).toBe("\x1b\r");
+    expect(shiftEnterSequence(await termWith("\x1b[?2004h"), "windows")).toBe("\x1b\r");
+    expect(shiftEnterSequence(await termWith("\x1b[?2004h"), "linux")).toBe("\x1b\r");
   });
 
   it("envia a tecla real do Windows aos demais (PowerShell)", async () => {
-    expect(shiftEnterSequence(await termWith(""))).toBe(
+    expect(shiftEnterSequence(await termWith(""), "windows")).toBe(
       "\x1b[13;28;13;1;16;1_\x1b[13;28;13;0;16;1_",
     );
+  });
+
+  it("no Linux, sem bracketed paste, deixa o Enter comum seguir", async () => {
+    expect(shiftEnterSequence(await termWith(""), "linux")).toBeNull();
   });
 });
 

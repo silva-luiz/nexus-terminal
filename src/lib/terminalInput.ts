@@ -1,4 +1,5 @@
 import type { Terminal } from "@xterm/xterm";
+import { platform, type Platform } from "./platform";
 
 type EnterEvent = Pick<
   KeyboardEvent,
@@ -18,11 +19,13 @@ export function isShiftEnter(event: EnterEvent): boolean {
 
 /**
  * O xterm envia o mesmo `\r` para Enter e Shift+Enter. Programas que usam bracketed paste
- * (Claude Code e outros) entendem ESC CR como nova linha. Os demais, como o PowerShell,
- * recebem a tecla real (pressionar e soltar) no formato win32-input-mode do ConPTY.
+ * (Claude Code e outros) entendem ESC CR como nova linha. No Windows, os demais (como o
+ * PowerShell) recebem a tecla real (pressionar e soltar) no formato win32-input-mode do
+ * ConPTY. Fora do Windows esse formato não existe: `null` deixa o Enter comum seguir.
  */
-export function shiftEnterSequence(term: Terminal): string {
-  return term.modes.bracketedPasteMode ? "\x1b\r" : "\x1b[13;28;13;1;16;1_\x1b[13;28;13;0;16;1_";
+export function shiftEnterSequence(term: Terminal, os: Platform = platform): string | null {
+  if (term.modes.bracketedPasteMode) return "\x1b\r";
+  return os === "windows" ? "\x1b[13;28;13;1;16;1_\x1b[13;28;13;0;16;1_" : null;
 }
 
 /**
