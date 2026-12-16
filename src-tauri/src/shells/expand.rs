@@ -32,11 +32,26 @@ pub fn expand_env_vars(input: &str, lookup: impl Fn(&str) -> Option<String>) -> 
     out
 }
 
+/// No Windows, `pwsh` também pode ser `pwsh.exe`. No Unix o nome é sempre exato.
 fn with_exe_candidates(path: &Path) -> Vec<PathBuf> {
-    if path.extension().is_some() {
-        vec![path.to_path_buf()]
-    } else {
+    if cfg!(windows) && path.extension().is_none() {
         vec![path.with_extension("exe"), path.to_path_buf()]
+    } else {
+        vec![path.to_path_buf()]
+    }
+}
+
+/// O arquivo existe e pode ser executado (no Unix, precisa da permissão de execução).
+pub fn is_executable(path: &Path) -> bool {
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::PermissionsExt;
+        path.metadata()
+            .is_ok_and(|m| m.is_file() && m.permissions().mode() & 0o111 != 0)
+    }
+    #[cfg(not(unix))]
+    {
+        path.is_file()
     }
 }
 
@@ -63,7 +78,7 @@ pub fn find_executable(
 pub fn command_exists(command: &str) -> bool {
     let expanded = expand_env_vars(command, |n| std::env::var(n).ok());
     let path_var = std::env::var("PATH").unwrap_or_default();
-    find_executable(&expanded, &path_var, Path::is_file).is_some()
+    find_executable(&expanded, &path_var, is_executable).is_some()
 }
 
 #[cfg(test)]
@@ -93,6 +108,7 @@ mod tests {
         );
     }
 
+    #[cfg(windows)]
     #[test]
     fn encontra_executavel_pelo_path_com_ou_sem_extensao() {
         let exists = |p: &Path| p == Path::new(r"C:\tools\pwsh.exe");
@@ -108,6 +124,7 @@ mod tests {
         assert_eq!(find_executable("bash", path_var, exists), None);
     }
 
+    #[cfg(windows)]
     #[test]
     fn caminho_absoluto_nao_procura_no_path() {
         let exists = |p: &Path| p == Path::new(r"C:\Git\bin\bash.exe");
@@ -115,5 +132,34 @@ mod tests {
         assert!(find_executable(r"C:\Git\bin\bash", "", exists).is_some());
         assert!(find_executable(r"C:\outro\bash.exe", r"C:\Git\bin", exists).is_none());
         assert!(find_executable("  ", r"C:\Git\bin", exists).is_none());
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn encontra_executavel_no_path_unix() {
+        let exists = |p: &Path| p == Path::new("/bin/zsh");
+        assert_eq!(
+            find_executable("zsh", "/usr/bin:/bin", exists),
+            Some(PathBuf::from("/bin/zsh"))
+        );
+        assert_eq!(
+            find_executable("/bin/zsh", "", exists),
+            Some(PathBuf::from("/bin/zsh"))
+        );
+        assert_eq!(find_executable("bash", "/usr/bin:/bin", exists), None);
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn arquivo_sem_permissao_de_execucao_nao_conta() {
+        use std::os::unix::fs::PermissionsExt;
+        let dir = tempfile::tempdir().unwrap();
+        let file = dir.path().join("meu-shell");
+        std::fs::write(&file, "#!/bin/sh\n").unwrap();
+        std::fs::set_permissions(&file, std::fs::Permissions::from_mode(0o644)).unwrap();
+        assert!(!is_executable(&file));
+        std::fs::set_permissions(&file, std::fs::Permissions::from_mode(0o755)).unwrap();
+        assert!(is_executable(&file));
+        assert!(!is_executable(dir.path()));
     }
 }

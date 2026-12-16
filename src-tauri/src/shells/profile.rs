@@ -39,6 +39,12 @@ pub struct Profile {
     pub source: ProfileSource,
 }
 
+/// Variável com a pasta do usuário.
+#[cfg(windows)]
+const HOME_VAR: &str = "USERPROFILE";
+#[cfg(not(windows))]
+const HOME_VAR: &str = "HOME";
+
 /// Tudo o que o PtyManager precisa para iniciar um processo, já com variáveis expandidas.
 #[derive(Debug, Clone, PartialEq)]
 pub struct LaunchSpec {
@@ -56,7 +62,7 @@ impl Profile {
         lookup: impl Fn(&str) -> Option<String>,
     ) -> LaunchSpec {
         let expand = |s: &str| expand_env_vars(s, &lookup);
-        let home = lookup("USERPROFILE");
+        let home = lookup(HOME_VAR);
         let cwd = cwd_override
             .or_else(|| self.cwd.clone())
             .filter(|c| !c.trim().is_empty())
@@ -88,7 +94,8 @@ mod tests {
 
     fn lookup(name: &str) -> Option<String> {
         match name {
-            "USERPROFILE" => Some(r"C:\Users\ana".into()),
+            // O mesmo valor nos dois sistemas, para os testes valerem em ambos.
+            "USERPROFILE" | "HOME" => Some(r"C:\Users\ana".into()),
             "ProgramFiles" => Some(r"C:\Program Files".into()),
             _ => None,
         }
