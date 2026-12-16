@@ -171,8 +171,6 @@ button {
 .terminal-view {
   position: absolute;
   inset: 0;
-  /* Base para o tamanho proporcional do rótulo do nome (unidade cqi). */
-  container-type: inline-size;
   padding: 6px 4px 4px 10px;
   visibility: hidden;
 }
@@ -1159,12 +1157,24 @@ textarea:focus {
 
 /* ---------- Rótulo grande com o nome do terminal ---------- */
 
+/*
+ * Camada própria para o tamanho proporcional (unidade cqi): o container-type fica só aqui, e
+ * não no .terminal-view, para não virar referência dos filhos position: fixed (menu de contexto)
+ * em motores que aplicam contenção de layout.
+ */
+.name-label-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  container-type: inline-size;
+  pointer-events: none;
+}
+
 .name-label {
   position: absolute;
   top: 10px;
   /* Deixa livre a barra de rolagem do terminal. */
   right: 22px;
-  z-index: 2;
   max-width: 50%;
   padding: 0.2em 0.6em;
   overflow: hidden;

@@ -360,12 +360,13 @@ export function TerminalView({ tab, focused, visible, cell }: Props) {
     >
       {cell && <CellHeader tab={tab} />}
       {showNameLabel && (
-        <div
-          ref={labelRef}
-          className={`name-label${labelNear ? " is-near" : ""}${tab.status === "exited" ? " is-exited" : ""}`}
-          aria-hidden="true"
-        >
-          {tab.title}
+        <div className="name-label-layer" aria-hidden="true">
+          <div
+            ref={labelRef}
+            className={`name-label${labelNear ? " is-near" : ""}${tab.status === "exited" ? " is-exited" : ""}`}
+          >
+            {tab.title}
+          </div>
         </div>
       )}
       <div ref={containerRef} className="terminal-host" />
