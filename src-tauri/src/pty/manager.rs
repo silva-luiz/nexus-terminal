@@ -148,11 +148,34 @@ impl PtyManager {
     }
 
     /// PID do processo principal da sessão (o shell).
+    #[cfg(any(windows, test))]
     pub fn process_id(&self, id: &str) -> Result<Option<u32>, AppError> {
         lock(&self.sessions)
             .get(id)
             .map(|session| session.pid)
             .ok_or_else(|| AppError::SessionNotFound(id.to_string()))
+    }
+
+    /// Há algum programa rodando dentro do shell (além do próprio shell)?
+    #[cfg(windows)]
+    pub fn has_running_process(&self, id: &str) -> Result<bool, AppError> {
+        Ok(self
+            .process_id(id)?
+            .is_some_and(crate::shells::has_running_process))
+    }
+
+    /// No Unix, o grupo de processos em primeiro plano do PTY é o do programa que está
+    /// recebendo o teclado. Se não for o do shell, algo está rodando.
+    #[cfg(unix)]
+    pub fn has_running_process(&self, id: &str) -> Result<bool, AppError> {
+        let sessions = lock(&self.sessions);
+        let session = sessions
+            .get(id)
+            .ok_or_else(|| AppError::SessionNotFound(id.to_string()))?;
+        Ok(match (session.master.process_group_leader(), session.pid) {
+            (Some(leader), Some(pid)) => u32::try_from(leader).ok() != Some(pid),
+            _ => false,
+        })
     }
 
     pub fn kill_all(&self) {
@@ -190,13 +213,49 @@ mod tests {
 
     use super::*;
 
-    fn cmd_profile(args: &[&str]) -> LaunchSpec {
+    fn spec(command: &str, args: &[&str]) -> LaunchSpec {
         LaunchSpec {
-            command: "cmd.exe".into(),
+            command: command.into(),
             args: args.iter().map(|a| a.to_string()).collect(),
             cwd: None,
             env: vec![],
         }
+    }
+
+    /// Roda um único comando e sai.
+    #[cfg(windows)]
+    fn run(command: &str) -> LaunchSpec {
+        spec("cmd.exe", &["/c", command])
+    }
+    #[cfg(unix)]
+    fn run(command: &str) -> LaunchSpec {
+        spec("/bin/sh", &["-c", command])
+    }
+
+    /// Shell que fica esperando o que for digitado.
+    #[cfg(windows)]
+    fn interactive() -> LaunchSpec {
+        spec("cmd.exe", &["/q", "/k"])
+    }
+    #[cfg(unix)]
+    fn interactive() -> LaunchSpec {
+        spec("/bin/sh", &[])
+    }
+
+    #[cfg(windows)]
+    const ECHO_TERMINAL: &str = "echo [%TERM_PROGRAM%][%TERM_PROGRAM_VERSION%]";
+    #[cfg(unix)]
+    const ECHO_TERMINAL: &str = r#"echo "[$TERM_PROGRAM][$TERM_PROGRAM_VERSION]""#;
+
+    fn spawn(manager: &PtyManager, spec: &LaunchSpec) -> (String, mpsc::Receiver<PtyEvent>) {
+        let (tx, rx) = mpsc::channel();
+        let tx = Mutex::new(tx);
+        let id = manager
+            .spawn(spec, 80, 24, move |ev| {
+                let _ = tx.lock().unwrap().send(ev);
+            })
+            .expect("spawn");
+        (id, rx)
     }
 
     /// Coleta eventos até o `Exit` ou até estourar o tempo. Responde à consulta de
@@ -211,8 +270,8 @@ mod tests {
         while Instant::now() < deadline {
             match rx.recv_timeout(Duration::from_millis(200)) {
                 Ok(PtyEvent::Data { data }) => {
-                    if data.contains("[6n") {
-                        let _ = manager.write(id, "[1;1R");
+                    if data.contains("\x1b[6n") {
+                        let _ = manager.write(id, "\x1b[1;1R");
                     }
                     output.push_str(&data);
                 }
@@ -226,13 +285,7 @@ mod tests {
     #[test]
     fn executa_comando_e_recebe_saida_e_saida_do_processo() {
         let manager = PtyManager::default();
-        let (tx, rx) = mpsc::channel();
-        let tx = Mutex::new(tx);
-        let id = manager
-            .spawn(&cmd_profile(&["/c", "echo nexus-ok"]), 80, 24, move |ev| {
-                let _ = tx.lock().unwrap().send(ev);
-            })
-            .expect("spawn");
+        let (id, rx) = spawn(&manager, &run("echo nexus-ok"));
 
         let (output, code) = collect_until_exit(&manager, &id, &rx);
         assert!(output.contains("nexus-ok"), "saída: {output:?}");
@@ -246,18 +299,7 @@ mod tests {
     #[test]
     fn identifica_o_terminal_para_o_processo() {
         let manager = PtyManager::default();
-        let (tx, rx) = mpsc::channel();
-        let tx = Mutex::new(tx);
-        let id = manager
-            .spawn(
-                &cmd_profile(&["/c", "echo [%TERM_PROGRAM%][%TERM_PROGRAM_VERSION%]"]),
-                80,
-                24,
-                move |ev| {
-                    let _ = tx.lock().unwrap().send(ev);
-                },
-            )
-            .expect("spawn");
+        let (id, rx) = spawn(&manager, &run(ECHO_TERMINAL));
 
         let (output, _) = collect_until_exit(&manager, &id, &rx);
         let expected = format!("[nexus][{}]", env!("CARGO_PKG_VERSION"));
@@ -267,13 +309,7 @@ mod tests {
     #[test]
     fn escreve_no_shell_e_redimensiona() {
         let manager = PtyManager::default();
-        let (tx, rx) = mpsc::channel();
-        let tx = Mutex::new(tx);
-        let id = manager
-            .spawn(&cmd_profile(&["/q", "/k"]), 80, 24, move |ev| {
-                let _ = tx.lock().unwrap().send(ev);
-            })
-            .expect("spawn");
+        let (id, rx) = spawn(&manager, &interactive());
 
         assert!(manager.process_id(&id).expect("pid").is_some());
         manager.resize(&id, 120, 40).expect("resize");
@@ -288,13 +324,7 @@ mod tests {
     #[test]
     fn kill_encerra_o_processo() {
         let manager = PtyManager::default();
-        let (tx, rx) = mpsc::channel();
-        let tx = Mutex::new(tx);
-        let id = manager
-            .spawn(&cmd_profile(&["/q", "/k"]), 80, 24, move |ev| {
-                let _ = tx.lock().unwrap().send(ev);
-            })
-            .expect("spawn");
+        let (id, rx) = spawn(&manager, &interactive());
 
         manager.kill(&id).expect("kill");
         collect_until_exit(&manager, &id, &rx);
@@ -302,5 +332,28 @@ mod tests {
             manager.write(&id, "x"),
             Err(AppError::SessionNotFound(_))
         ));
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn detecta_programa_em_primeiro_plano() {
+        let manager = PtyManager::default();
+        let (id, rx) = spawn(&manager, &interactive());
+
+        // Dá tempo ao shell de assumir o terminal antes da primeira consulta.
+        std::thread::sleep(Duration::from_millis(500));
+        assert!(!manager.has_running_process(&id).expect("consulta"));
+
+        manager.write(&id, "sleep 5\n").expect("write");
+        let deadline = Instant::now() + Duration::from_secs(3);
+        let mut running = false;
+        while !running && Instant::now() < deadline {
+            std::thread::sleep(Duration::from_millis(100));
+            running = manager.has_running_process(&id).expect("consulta");
+        }
+        assert!(running, "o sleep deveria estar em primeiro plano");
+
+        manager.kill(&id).expect("kill");
+        collect_until_exit(&manager, &id, &rx);
     }
 }
