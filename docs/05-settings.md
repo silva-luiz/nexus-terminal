@@ -1,6 +1,6 @@
 # 5. Settings
 
-The settings dialog opens with `Ctrl+,` (or the ⚙ button). Sections: **General, Appearance, Layout, Language, Shells, Shortcuts, Advanced, About**. Every change applies immediately and is saved to `%APPDATA%\NexusTerminal\settings.json`.
+The settings dialog opens with `Ctrl+,` (or the ⚙ button). Sections: **General, Appearance, Layout, Language, Shells, Shortcuts, Advanced, About**. Every change applies immediately and is saved to `%APPDATA%\NexusTerminal\settings.json` (Windows) or `~/.config/NexusTerminal/settings.json` (Linux, or `$XDG_CONFIG_HOME/NexusTerminal` when set).
 
 ## 5.1 Shells (profiles)
 
@@ -14,6 +14,8 @@ The settings dialog opens with `Ctrl+,` (or the ⚙ button). Sections: **General
 | Git Bash | Registry `SOFTWARE\GitForWindows` → `InstallPath` (HKLM and HKCU); otherwise `%ProgramFiles%\Git` or `%LOCALAPPDATA%\Programs\Git`; otherwise derived from `git.exe` on PATH | `<InstallPath>\bin\bash.exe` `--login -i` |
 | WSL | `wsl.exe -l -q` (UTF-16LE output!, 4 s timeout). Internal distros `docker-desktop*` and `rancher-desktop*` are skipped | `wsl.exe -d <distro>` |
 | Custom | Added by the user | Any executable + arguments |
+
+On **Linux** the login shell (`$SHELL`) comes first, so it becomes the default, followed by `bash`, `zsh`, `fish`, `nu` (Nushell) and `pwsh` when found on `PATH` (only files with execute permission count). A login shell outside that list (e.g. `ksh`) is added with its file name.
 
 Notes:
 - Use Git's `bin\bash.exe`, **not** `git-bash.exe`, which opens its own MinTTY window.
@@ -42,7 +44,7 @@ Notes:
 - Profile editor: name, icon, executable and starting folder (both with "Browse…"), arguments (space-separated, quotes for values with spaces) and environment variables (one `NAME=value` per line).
 - "Detect again" only adds new profiles and updates the executable/arguments of detected ones; name, folder, variables and "hidden" edited by the user are kept.
 - The default profile cannot be hidden.
-- On first run (no `settings.json`), shells are detected and the file is created. The initial default is Windows PowerShell.
+- On first run (no `settings.json`), shells are detected and the file is created. The initial default is Windows PowerShell on Windows and the login shell on Linux.
 - If a requested starting folder does not exist, the profile's folder is used instead.
 
 ## 5.2 Language
@@ -199,7 +201,7 @@ Shortcuts screen:
 
 Planned (v1.x): `general.restoreSession`, `terminal.bell` (`"none"`, `"visual"`, `"sound"`).
 
-Logs: fixed `info` level, in `%LOCALAPPDATA%\NexusTerminal\logs\nexus-terminal.log` (up to 2 MB per file, 5 files, local time). Unhandled UI errors go to the same file. The **Advanced** section has buttons to open the settings folder and the logs folder.
+Logs: fixed `info` level, in `%LOCALAPPDATA%\NexusTerminal\logs\nexus-terminal.log` (Linux: `~/.local/state/NexusTerminal/logs/`, or under `$XDG_STATE_HOME`) (up to 2 MB per file, 5 files, local time). Unhandled UI errors go to the same file. The **Advanced** section has buttons to open the settings folder and the logs folder.
 
 Zoom (`Ctrl+=`, `Ctrl+-`, `Ctrl+0`, `Ctrl+wheel`) only lasts for the current session and is not saved; the saved font size is the one in Appearance.
 

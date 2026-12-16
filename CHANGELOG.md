@@ -5,6 +5,7 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versio
 ## [Unreleased]
 
 ### Added
+- Linux support (x64): `.deb`, `.rpm` and AppImage packages. The login shell, bash, zsh, fish, Nushell and PowerShell are detected; settings and logs follow the XDG folders (`~/.config/NexusTerminal`, `~/.local/state/NexusTerminal/logs`).
 - `Shift+Enter` inserts a new line instead of submitting, in PowerShell and in programs such as Claude Code.
 
 ### Fixed

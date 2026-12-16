@@ -1,6 +1,6 @@
 # Nexus Terminal
 
-> Terminal manager for Windows: many terminals in one window, organized as tabs, in a sidebar or side by side in a grid — renamable and configurable (shell, language, theme, shortcuts and layout).
+> Terminal manager for Windows and Linux: many terminals in one window, organized as tabs, in a sidebar or side by side in a grid — renamable and configurable (shell, language, theme, shortcuts and layout).
 
 ## Documentation
 
@@ -19,15 +19,15 @@
 ## At a glance
 
 - **Stack:** Tauri 2 (Rust) + React + TypeScript + Vite + xterm.js
-- **Native terminal:** Windows ConPTY through the `portable-pty` crate
-- **Supported shells:** Windows PowerShell 5.1, PowerShell 7, Command Prompt, Git Bash, WSL and custom shells (detected automatically)
+- **Native terminal:** ConPTY on Windows and the Unix PTY on Linux, through the `portable-pty` crate
+- **Supported shells:** Windows PowerShell 5.1, PowerShell 7, Command Prompt, Git Bash and WSL on Windows; the login shell, bash, zsh, fish, Nushell and PowerShell on Linux; plus custom shells (detected automatically)
 - **Languages:** Portuguese (Brazil), English and Spanish (i18next)
 - **Layout:** tabs on top or in a sidebar (left/right) and a grid view with every terminal side by side
-- **Target platform:** Windows 10 (1809+) and Windows 11, x64 and ARM64
+- **Target platforms:** Windows 10 (1809+) and Windows 11, x64 and ARM64; Linux x64 (`.deb`, `.rpm` and AppImage)
 
 ## Getting started
 
-Prerequisites in [docs/06-dev-environment.md](docs/06-dev-environment.md) (Rust, Node 22, pnpm, Visual Studio Build Tools).
+Prerequisites in [docs/06-dev-environment.md](docs/06-dev-environment.md) (Rust, Node 22, pnpm, Visual Studio Build Tools). On Linux, see the system libraries in [docs/08-testing-build-release.md](docs/08-testing-build-release.md#82-build).
 
 ```powershell
 pnpm install

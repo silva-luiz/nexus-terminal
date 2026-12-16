@@ -2,6 +2,8 @@
 
 ## 6.1 Install the tools (once)
 
+The steps below are for Windows. On Linux, install Rust (rustup), Node 22 and pnpm the usual way, plus the WebKitGTK libraries listed in [8.2 Build](08-testing-build-release.md#82-build).
+
 1. **Microsoft C++ Build Tools**
    Download "Build Tools for Visual Studio" and select the **"Desktop development with C++"** workload (includes MSVC and the Windows SDK). Rust needs it to compile on Windows.
 
