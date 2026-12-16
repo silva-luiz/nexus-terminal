@@ -4,6 +4,7 @@ import { gridColumns } from "../../layout/grid";
 import { updateLayout, useLayout } from "../../layout/useLayout";
 import type { LayoutSettings, TabPosition, ViewMode } from "../../lib/types";
 import { useSessions } from "../../stores/sessions";
+import { CheckboxField } from "./CheckboxField";
 
 const POSITIONS: TabPosition[] = ["top", "left", "right"];
 const VIEW_MODES: ViewMode[] = ["tabs", "grid"];
@@ -87,6 +88,14 @@ export function LayoutSection() {
             : t("settings.layout.gridColumnsHint")}
         </p>
       </div>
+
+      <CheckboxField
+        id="show-name-label"
+        label={t("settings.layout.showNameLabel")}
+        hint={t("settings.layout.showNameLabelHint")}
+        checked={layout.showNameLabel}
+        onChange={(showNameLabel) => updateLayout({ showNameLabel })}
+      />
     </div>
   );
 }

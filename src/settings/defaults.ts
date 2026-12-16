@@ -73,6 +73,7 @@ export const DEFAULT_LAYOUT: LayoutSettings = {
   viewMode: "tabs",
   gridColumns: "auto",
   sidebarWidth: 220,
+  showNameLabel: true,
 };
 
 const layoutSchema = z.object({
@@ -86,6 +87,7 @@ const layoutSchema = z.object({
     .min(SIDEBAR_WIDTH.min)
     .max(SIDEBAR_WIDTH.max)
     .catch(DEFAULT_LAYOUT.sidebarWidth),
+  showNameLabel: z.boolean().catch(DEFAULT_LAYOUT.showNameLabel),
 });
 
 /** Lê a seção `layout` (aceita o valor cru, para uso com seletores do store). */

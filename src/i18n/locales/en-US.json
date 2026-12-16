@@ -195,7 +195,9 @@
       "columnsAuto": "Automatic",
       "gridColumnsHint": "Automatic keeps the grid as square as possible.",
       "gridPreview_one": "With {{count}} open terminal: {{cols}} column(s) × {{rows}} row(s).",
-      "gridPreview_other": "With {{count}} open terminals: {{cols}} column(s) × {{rows}} row(s)."
+      "gridPreview_other": "With {{count}} open terminals: {{cols}} column(s) × {{rows}} row(s).",
+      "showNameLabel": "Show the terminal name prominently",
+      "showNameLabelHint": "A large label in the top-right corner of each terminal. It fades when the mouse comes near."
     }
   },
   "actions": {

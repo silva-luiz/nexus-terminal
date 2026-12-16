@@ -195,7 +195,9 @@
       "columnsAuto": "Automático",
       "gridColumnsHint": "Automático deja la cuadrícula lo más cuadrada posible.",
       "gridPreview_one": "Con {{count}} terminal abierto: {{cols}} columna(s) × {{rows}} fila(s).",
-      "gridPreview_other": "Con {{count}} terminales abiertos: {{cols}} columna(s) × {{rows}} fila(s)."
+      "gridPreview_other": "Con {{count}} terminales abiertos: {{cols}} columna(s) × {{rows}} fila(s).",
+      "showNameLabel": "Mostrar el nombre del terminal destacado",
+      "showNameLabelHint": "Una etiqueta grande en la esquina superior derecha de cada terminal. Se vuelve transparente cuando el ratón se acerca."
     }
   },
   "actions": {

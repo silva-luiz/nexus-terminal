@@ -5,6 +5,7 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versio
 ## [Unreleased]
 
 ### Added
+- Large label with the terminal name in the top-right corner of each terminal, which fades when the mouse comes near (Settings → Layout).
 - `Shift+Enter` inserts a new line instead of submitting, in PowerShell and in programs such as Claude Code.
 
 ### Fixed

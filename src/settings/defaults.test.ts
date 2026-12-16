@@ -51,6 +51,14 @@ describe("leitura com padrões", () => {
     expect(readLayout(base)).toEqual(DEFAULT_LAYOUT);
   });
 
+  it("showNameLabel: padrão ligado e valor inválido cai no padrão", () => {
+    expect(DEFAULT_LAYOUT.showNameLabel).toBe(true);
+    const off = { ...base, layout: { showNameLabel: false } } as unknown as Settings;
+    expect(readLayout(off).showNameLabel).toBe(false);
+    const bad = { ...base, layout: { showNameLabel: "sim" } } as unknown as Settings;
+    expect(readLayout(bad).showNameLabel).toBe(true);
+  });
+
   it("campo inválido cai no padrão sem afetar os outros", () => {
     const s = {
       ...base,
