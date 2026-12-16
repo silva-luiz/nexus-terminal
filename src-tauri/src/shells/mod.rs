@@ -8,6 +8,8 @@ mod expand;
 #[cfg(windows)]
 mod processes;
 mod profile;
+#[cfg(any(unix, test))]
+mod unix_shells;
 
 pub use detect::detect_profiles;
 pub use expand::command_exists;
