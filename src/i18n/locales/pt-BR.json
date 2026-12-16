@@ -195,7 +195,9 @@
       "columnsAuto": "Automático",
       "gridColumnsHint": "Automático deixa a grade o mais quadrada possível.",
       "gridPreview_one": "Com {{count}} terminal aberto: {{cols}} coluna(s) × {{rows}} linha(s).",
-      "gridPreview_other": "Com {{count}} terminais abertos: {{cols}} coluna(s) × {{rows}} linha(s)."
+      "gridPreview_other": "Com {{count}} terminais abertos: {{cols}} coluna(s) × {{rows}} linha(s).",
+      "showNameLabel": "Mostrar o nome do terminal em destaque",
+      "showNameLabelHint": "Um rótulo grande no canto superior direito de cada terminal. Fica transparente quando o mouse se aproxima."
     }
   },
   "actions": {

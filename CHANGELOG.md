@@ -4,8 +4,11 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versio
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-16
+
 ### Added
 - Linux support (x64): `.deb`, `.rpm` and AppImage packages. The login shell, bash, zsh, fish, Nushell and PowerShell are detected; settings and logs follow the XDG folders (`~/.config/NexusTerminal`, `~/.local/state/NexusTerminal/logs`).
+- Large label with the terminal name in the top-right corner of each terminal, which fades when the mouse comes near (Settings → Layout).
 - `Shift+Enter` inserts a new line instead of submitting, in PowerShell and in programs such as Claude Code.
 
 ### Fixed

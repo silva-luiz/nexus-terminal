@@ -177,7 +177,8 @@ Shortcuts screen:
   "tabPosition": "top",   // "top" | "left" | "right"
   "viewMode": "tabs",     // "tabs" (one terminal at a time) | "grid" (all side by side)
   "gridColumns": "auto",  // "auto" | 1 | 2 | 3 | 4 — maximum number of grid columns
-  "sidebarWidth": 220     // 140–480, sidebar width in pixels
+  "sidebarWidth": 220,    // 140–480, sidebar width in pixels
+  "showNameLabel": true   // large terminal name label in the top-right corner (fades near the mouse)
 }
 ```
 
@@ -213,7 +214,7 @@ Zoom (`Ctrl+=`, `Ctrl+-`, `Ctrl+0`, `Ctrl+wheel`) only lasts for the current ses
   "language": "system",
   "theme": { "selected": "nexus-dark" },
   "appearance": { "fontFamily": "Cascadia Code", "fontSize": 14, "lineHeight": 1.2, "cursorStyle": "bar", "cursorBlink": true },
-  "layout": { "tabPosition": "top", "viewMode": "tabs", "gridColumns": "auto", "sidebarWidth": 220 },
+  "layout": { "tabPosition": "top", "viewMode": "tabs", "gridColumns": "auto", "sidebarWidth": 220, "showNameLabel": true },
   "terminal": { "scrollback": 10000, "renderer": "webgl", "screenReaderMode": false },
   "general": { "defaultProfile": "git-bash", "confirmCloseRunning": true },
   "profiles": [ /* ... */ ],

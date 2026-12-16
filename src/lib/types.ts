@@ -61,6 +61,8 @@ export interface LayoutSettings {
   gridColumns: "auto" | 1 | 2 | 3 | 4;
   /** Largura da barra lateral, em pixels. */
   sidebarWidth: number;
+  /** Mostra o nome do terminal num rótulo grande no canto superior direito. */
+  showNameLabel: boolean;
 }
 
 export type LanguageSetting = "system" | "pt-BR" | "en-US" | "es-ES";
