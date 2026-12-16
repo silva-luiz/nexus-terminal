@@ -33,7 +33,8 @@ import { useSessions, type TerminalTab } from "../../stores/sessions";
 import { useSettings } from "../../stores/settings";
 import { useUi } from "../../stores/ui";
 import type { CellRect } from "../../layout/grid";
-import { setViewMode } from "../../layout/useLayout";
+import { setViewMode, useLayout } from "../../layout/useLayout";
+import { NAME_LABEL_MARGIN, isNearRect } from "../../lib/proximity";
 import { ContextMenu, type MenuEntry } from "../ui/ContextMenu";
 import { ProfileIcon } from "../ui/ProfileIcon";
 
@@ -77,6 +78,10 @@ export function TerminalView({ tab, focused, visible, cell }: Props) {
   const fitRef = useRef<FitAddon | null>(null);
   const [menu, setMenu] = useState<{ x: number; y: number; items: MenuEntry[] } | null>(null);
   const closeMenu = useCallback(() => setMenu(null), []);
+  const showNameLabel = useLayout().showNameLabel;
+  const labelRef = useRef<HTMLDivElement>(null);
+  // Mouse perto do rótulo do nome: ele desbota para dar para ler o texto embaixo.
+  const [labelNear, setLabelNear] = useState(false);
   const { id: tabId, profileId, generation, cwd } = tab;
 
   useEffect(() => {
@@ -340,8 +345,29 @@ export function TerminalView({ tab, focused, visible, cell }: Props) {
         if (!focused) useSessions.getState().activate(tabId);
       }}
       onContextMenu={onContextMenu}
+      onMouseMove={(e) => {
+        const label = labelRef.current;
+        if (!label) return;
+        const near = isNearRect(
+          label.getBoundingClientRect(),
+          e.clientX,
+          e.clientY,
+          NAME_LABEL_MARGIN,
+        );
+        if (near !== labelNear) setLabelNear(near);
+      }}
+      onMouseLeave={() => setLabelNear(false)}
     >
       {cell && <CellHeader tab={tab} />}
+      {showNameLabel && (
+        <div
+          ref={labelRef}
+          className={`name-label${labelNear ? " is-near" : ""}${tab.status === "exited" ? " is-exited" : ""}`}
+          aria-hidden="true"
+        >
+          {tab.title}
+        </div>
+      )}
       <div ref={containerRef} className="terminal-host" />
       {menu && <ContextMenu {...menu} onClose={closeMenu} />}
     </div>

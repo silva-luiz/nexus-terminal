@@ -171,6 +171,8 @@ button {
 .terminal-view {
   position: absolute;
   inset: 0;
+  /* Base para o tamanho proporcional do rótulo do nome (unidade cqi). */
+  container-type: inline-size;
   padding: 6px 4px 4px 10px;
   visibility: hidden;
 }
@@ -1153,6 +1155,45 @@ textarea:focus {
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
+}
+
+/* ---------- Rótulo grande com o nome do terminal ---------- */
+
+.name-label {
+  position: absolute;
+  top: 10px;
+  /* Deixa livre a barra de rolagem do terminal. */
+  right: 22px;
+  z-index: 2;
+  max-width: 50%;
+  padding: 0.2em 0.6em;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 24px;
+  font-size: clamp(18px, 4cqi, 40px);
+  font-weight: 700;
+  color: var(--color-text);
+  background: color-mix(in srgb, var(--color-tab-inactive) 85%, transparent);
+  border: 2px solid var(--color-accent);
+  border-radius: 8px;
+  /* Não atrapalha clique, seleção nem menu do terminal. */
+  pointer-events: none;
+  user-select: none;
+  transition: opacity 150ms ease;
+}
+
+.name-label.is-near {
+  opacity: 0.15;
+}
+
+.name-label.is-exited {
+  font-style: italic;
+}
+
+/* Na grade, fica abaixo do cabeçalho da célula (24px). */
+.terminal-view--cell .name-label {
+  top: 32px;
 }
 
 /* ---------- Botão dividido "nova aba" ---------- */
