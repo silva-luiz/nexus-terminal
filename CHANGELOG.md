@@ -10,6 +10,7 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versio
 ### Fixed
 - Hyperlinks emitted by programs (OSC 8) asked for confirmation but never opened the browser. `Ctrl+click` now opens them directly.
 - Right-click pasted twice in programs that handle the mouse themselves, such as Claude Code. Use `Shift+right-click` to force the app's own copy/paste.
+- Programs that detect the terminal, such as the Devin CLI, warned that the Windows Console Host (conhost) has limited support. Sessions now set `TERM_PROGRAM=nexus` and `TERM_PROGRAM_VERSION`.
 
 ## [1.1.0] - 2026-12-05
 

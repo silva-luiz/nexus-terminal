@@ -66,6 +66,10 @@ impl PtyManager {
         }
         cmd.env("TERM", "xterm-256color");
         cmd.env("COLORTERM", "truecolor");
+        // Sem isso, CLIs que detectam o terminal (como o Devin) concluem que estão no
+        // conhost e avisam que o suporte é limitado.
+        cmd.env("TERM_PROGRAM", "nexus");
+        cmd.env("TERM_PROGRAM_VERSION", env!("CARGO_PKG_VERSION"));
         for (key, value) in &spec.env {
             cmd.env(key, value);
         }
@@ -237,6 +241,27 @@ mod tests {
             lock(&manager.sessions).is_empty(),
             "sessão deveria ter sido removida"
         );
+    }
+
+    #[test]
+    fn identifica_o_terminal_para_o_processo() {
+        let manager = PtyManager::default();
+        let (tx, rx) = mpsc::channel();
+        let tx = Mutex::new(tx);
+        let id = manager
+            .spawn(
+                &cmd_profile(&["/c", "echo [%TERM_PROGRAM%][%TERM_PROGRAM_VERSION%]"]),
+                80,
+                24,
+                move |ev| {
+                    let _ = tx.lock().unwrap().send(ev);
+                },
+            )
+            .expect("spawn");
+
+        let (output, _) = collect_until_exit(&manager, &id, &rx);
+        let expected = format!("[nexus][{}]", env!("CARGO_PKG_VERSION"));
+        assert!(output.contains(&expected), "saída: {output:?}");
     }
 
     #[test]

@@ -17,7 +17,7 @@ The settings dialog opens with `Ctrl+,` (or the ⚙ button). Sections: **General
 
 Notes:
 - Use Git's `bin\bash.exe`, **not** `git-bash.exe`, which opens its own MinTTY window.
-- Every session gets `TERM=xterm-256color` and `COLORTERM=truecolor`.
+- Every session gets `TERM=xterm-256color`, `COLORTERM=truecolor`, `TERM_PROGRAM=nexus` and `TERM_PROGRAM_VERSION=<app version>`. Programs that detect the terminal (such as the Devin CLI) otherwise assume the legacy console host (conhost).
 - Git Bash gets `CHERE_INVOKING=1` so it respects the starting folder.
 
 ### Profile fields
