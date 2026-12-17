@@ -27,6 +27,7 @@ import {
   programHandlesRightClick,
   shiftEnterSequence,
 } from "../../lib/terminalInput";
+import { enableWrapHeuristics } from "../../lib/wrapHeuristics";
 import { shortcutLabel } from "../../keybindings/bindings";
 import { isAppShortcut } from "../../keybindings/useGlobalShortcuts";
 import { useSessions, type TerminalTab } from "../../stores/sessions";
@@ -99,6 +100,7 @@ export function TerminalView({ tab, focused, visible, cell }: Props) {
         },
       },
     });
+    enableWrapHeuristics(term);
     const fit = new FitAddon();
     const search = new SearchAddon();
     term.loadAddon(fit);
